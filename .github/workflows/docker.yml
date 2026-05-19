@@ -1,0 +1,14 @@
+name: test-python
+on: [push]
+
+jobs:
+   docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: build docker image
+        run: docker build -t test-python-app .
+      - name: run docker container
+        run: docker run -d -p 8080:8080 test-python-app
+      - name: Test App
+        run: sleep 2 && curl http://localhost:8080
